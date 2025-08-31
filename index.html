@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Moved | SpeedCloud</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-light: #3b82f6;
+            --accent-blue: #60a5fa;
+            --success-green: #10b981;
+            --warning-orange: #f59e0b;
+            
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-accent: #60a5fa;
+            
+            --border-primary: #334155;
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow-glow: 0 0 20px rgb(245, 158, 11 / 0.3);
+            
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            
+            --transition-normal: 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(96, 165, 250, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg-primary) 0%, #1a202c 100%);
+            z-index: -1;
+        }
+
+        .background-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, rgba(96, 165, 250, 0.3), transparent),
+                radial-gradient(1px 1px at 40px 70px, rgba(59, 130, 246, 0.2), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(147, 197, 253, 0.1), transparent);
+            background-size: 100px 100px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .migration-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-primary);
+            backdrop-filter: blur(10px);
+        }
+
+        .migration-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--warning-orange), #d97706);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-xl);
+            box-shadow: var(--shadow-glow);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .migration-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .migration-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .migration-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .migration-message {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+            line-height: 1.7;
+        }
+
+        .new-domain {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            border: 2px solid var(--success-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .new-domain::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .domain-label {
+            font-size: 1rem;
+            color: var(--success-green);
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-md);
+        }
+
+        .domain-url {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.05em;
+        }
+
+        .migration-info {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            text-align: left;
+        }
+
+        .info-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .info-title i {
+            color: var(--text-accent);
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--border-primary);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li i {
+            color: var(--success-green);
+            margin-top: 0.125rem;
+            flex-shrink: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            text-decoration: none;
+            border: none;
+            font-size: 1rem;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--success-green), #059669);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -5px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-blue);
+            color: var(--text-accent);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .footer-info {
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid var(--border-primary);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-info a {
+            color: var(--text-accent);
+            text-decoration: none;
+            transition: var(--transition-normal);
+        }
+
+        .footer-info a:hover {
+            color: var(--primary-blue-light);
+        }
+
+        /* Auto redirect countdown */
+        .countdown {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning-orange);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            color: var(--warning-orange);
+            font-weight: 600;
+        }
+
+        .countdown-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-md);
+            }
+            
+            .migration-card {
+                padding: var(--spacing-xl);
+            }
+            
+            .migration-title {
+                font-size: 2rem;
+            }
+            
+            .migration-subtitle {
+                font-size: 1.25rem;
+            }
+            
+            .migration-icon {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .migration-icon i {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+
+            .domain-url {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .background-pattern::before {
+                animation: none;
+            }
+            
+            .migration-icon {
+                animation: none;
+            }
+
+            .new-domain::before {
+                animation: none;
+            }
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <div class="migration-card">
+            <div class="migration-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            
+            <h1 class="migration-title">We've Moved!</h1>
+            <h2 class="migration-subtitle">SpeedCloud Has a New Home</h2>
+            
+            <p class="migration-message">
+                Our website has been relocated to provide you with better performance, enhanced security, and improved user experience.
+            </p>
+
+            <div class="countdown" id="countdown">
+                <i class="fas fa-clock"></i> 
+                Redirecting automatically in <span class="countdown-number" id="countdown-timer">10</span> seconds...
+            </div>
+            
+            <div class="new-domain">
+                <div class="domain-label">
+                    <i class="fas fa-globe"></i>
+                    New Website Address
+                </div>
+                <div class="domain-url">speedcloud.web.id</div>
+            </div>
+            
+            <div class="migration-info">
+                <h3 class="info-title">
+                    <i class="fas fa-star"></i>
+                    What's New:
+                </h3>
+                <ul class="info-list">
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>Faster loading times and improved performance</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>Enhanced security and SSL protection</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>Better mobile experience and responsive design</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>All your favorite features and more!</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="https://speedcloud.web.id" class="btn btn-primary">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>Visit New Site</span>
+                </a>
+                <button onclick="window.location.href='https://speedcloud.web.id'" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>Continue</span>
+                </button>
+            </div>
+            
+            <div class="footer-info">
+                <p>
+                    Need help? Contact us at 
+                    <a href="https://t.me/Xvoid10" target="_blank">@Xvoid10</a>
+                    or visit our new site at <a href="https://speedcloud.web.id">speedcloud.web.id</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto redirect countdown
+        let countdown = 10;
+        const countdownElement = document.getElementById('countdown-timer');
+        const countdownContainer = document.getElementById('countdown');
+        
+        const timer = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(timer);
+                countdownContainer.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting now...';
+                window.location.href = 'https://speedcloud.web.id';
+            }
+        }, 1000);
+
+        // Allow users to cancel auto-redirect by interacting with the page
+        let userInteracted = false;
+        
+        document.addEventListener('click', () => {
+            if (!userInteracted) {
+                userInteracted = true;
+                clearInterval(timer);
+                countdownContainer.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('keydown', () => {
+            if (!userInteracted) {
+                userInteracted = true;
+                clearInterval(timer);
+                countdownContainer.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
